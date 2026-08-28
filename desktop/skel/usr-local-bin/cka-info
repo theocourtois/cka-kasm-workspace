@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Short reminder of what this workspace provides.
+set -euo pipefail
+
+cat <<'TXT'
+CKA practice workspace
+======================
+
+Terminal          xfce4-terminal, tmux available
+Editors           vim (2-space YAML defaults), nano, Notepad (mousepad)
+Tooling           kubectl, k (alias), helm, jq, yq, etcdctl, curl, ssh
+Browser           Firefox, restricted to the exam documentation URLs
+
+Practice cluster (docker compose --profile cluster up -d)
+  cka-kubeconfig      import the cluster kubeconfig as contexts k8s/k8s-c1/k8s-c2
+  ssh controlplane    control plane node, then `sudo -i`
+  ssh node01          worker node
+  ssh node02          worker node
+
+Documentation lockdown
+  cka-docs on|off|status
+
+Exam habits worth rehearsing here
+  kubectl config use-context <ctx>   before every task
+  kubectl -n <ns> ...                the namespace is always given in the task
+  ssh <node>; sudo -i                for node level work
+TXT

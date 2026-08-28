@@ -1,0 +1,108 @@
+name: cka-kasm-workspace
+
+x-node-common: &node-common
+  # Images are built in GitHub Actions and pulled from GHCR. There is no local
+  # Docker build path in this Compose file.
+  image: ${NODE_IMAGE:-ghcr.io/theocourtois/cka-kasm-workspace/node:latest}
+  # k3s needs a real cgroup namespace and kernel module access.
+  privileged: true
+  cgroup: host
+  tmpfs:
+    - /run
+    - /var/run
+  environment:
+    K3S_TOKEN: ${K3S_TOKEN:-}
+  volumes:
+    - ssh-keys:/ssh-keys:ro
+  networks:
+    - cka
+  restart: unless-stopped
+  profiles: ["cluster"]
+
+services:
+  # ---------------------------------------------------------------------------
+  # The exam-like Linux desktop, reachable at https://localhost:6901
+  # ---------------------------------------------------------------------------
+  desktop:
+    # Override with DESKTOP_IMAGE when testing a different published tag.
+    image: ${DESKTOP_IMAGE:-ghcr.io/theocourtois/cka-kasm-workspace/desktop:latest}
+    container_name: cka-desktop
+    hostname: base
+    # KasmVNC and Firefox both want a decent /dev/shm.
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:${KASM_PORT:-6901}:6901"
+    environment:
+      # Password for the browser session, user name is always `kasm_user`.
+      VNC_PW: ${VNC_PW:?Set VNC_PW in .env}
+      # Restrict Firefox to the documentation allowed during the exam.
+      CKA_DOCS_LOCKDOWN: ${CKA_DOCS_LOCKDOWN:-true}
+      CKA_CONTROL_PLANE_HOST: controlplane
+      CKA_KUBECONFIG_SOURCE: /cluster-kubeconfig/config
+    volumes:
+      - desktop-home:/home/kasm-user
+      - ssh-keys:/ssh-keys
+      - kubeconfig:/cluster-kubeconfig:ro
+    networks:
+      - cka
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Optional practice cluster:  docker compose --profile cluster up -d
+  # ---------------------------------------------------------------------------
+  controlplane:
+    <<: *node-common
+    container_name: cka-controlplane
+    hostname: controlplane
+    environment:
+      K3S_TOKEN: ${K3S_TOKEN:-}
+      NODE_ROLE: server
+      NODE_NAME: controlplane
+    volumes:
+      - ssh-keys:/ssh-keys:ro
+      - kubeconfig:/kubeconfig
+      - controlplane-data:/var/lib/rancher/k3s
+    ports:
+      - "127.0.0.1:${K8S_API_PORT:-6443}:6443"
+
+  node01:
+    <<: *node-common
+    container_name: cka-node01
+    hostname: node01
+    environment:
+      K3S_TOKEN: ${K3S_TOKEN:-}
+      K3S_URL: https://controlplane:6443
+      NODE_ROLE: agent
+      NODE_NAME: node01
+    volumes:
+      - ssh-keys:/ssh-keys:ro
+      - node01-data:/var/lib/rancher/k3s
+    depends_on:
+      - controlplane
+
+  node02:
+    <<: *node-common
+    container_name: cka-node02
+    hostname: node02
+    environment:
+      K3S_TOKEN: ${K3S_TOKEN:-}
+      K3S_URL: https://controlplane:6443
+      NODE_ROLE: agent
+      NODE_NAME: node02
+    volumes:
+      - ssh-keys:/ssh-keys:ro
+      - node02-data:/var/lib/rancher/k3s
+    depends_on:
+      - controlplane
+
+networks:
+  cka:
+    name: cka
+
+volumes:
+  desktop-home:
+  ssh-keys:
+  kubeconfig:
+  controlplane-data:
+  node01-data:
+  node02-data:

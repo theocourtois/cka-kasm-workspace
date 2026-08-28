@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Notepad
+Comment=Scratch pad, like the exam notepad
+Exec=mousepad
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Switch the Firefox documentation lockdown on or off.
+#   cka-docs on     only the URLs allowed during the exam are reachable
+#   cka-docs off    unrestricted browsing
+set -euo pipefail
+
+POLICY_DIR=/etc/firefox/policies
+case "${1:-status}" in
+    on)  install -m 0644 /opt/cka/firefox/policies.docs-only.json "${POLICY_DIR}/policies.json"
+         echo "Documentation lockdown ON - restart Firefox." ;;
+    off) install -m 0644 /opt/cka/firefox/policies.open.json "${POLICY_DIR}/policies.json"
+         echo "Documentation lockdown OFF - restart Firefox." ;;
+    status)
+         if grep -q '"WebsiteFilter"' "${POLICY_DIR}/policies.json" 2>/dev/null; then
+             echo "on"
+         else
+             echo "off"
+         fi ;;
+    *)   echo "usage: cka-docs [on|off|status]" >&2; exit 2 ;;
+esac

@@ -1,0 +1,63 @@
+{
+  "policies": {
+    "AppAutoUpdate": false,
+    "DisableAppUpdate": true,
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisableFirefoxAccounts": true,
+    "DisablePocket": true,
+    "DisableProfileImport": true,
+    "DisableSetDesktopBackground": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "PromptForDownloadLocation": false,
+    "DisplayBookmarksToolbar": "always",
+    "Homepage": {
+      "URL": "https://kubernetes.io/docs/home/",
+      "StartPage": "homepage",
+      "Locked": false
+    },
+    "FirefoxHome": {
+      "Search": false,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "Snippets": false
+    },
+    "Bookmarks": [
+      {
+        "Title": "Kubernetes Documentation",
+        "URL": "https://kubernetes.io/docs/home/",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "kubectl Cheat Sheet",
+        "URL": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Kubernetes Blog",
+        "URL": "https://kubernetes.io/blog/",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Helm Documentation",
+        "URL": "https://helm.sh/docs/",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Tasks",
+        "URL": "https://kubernetes.io/docs/tasks/",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Concepts",
+        "URL": "https://kubernetes.io/docs/concepts/",
+        "Placement": "toolbar"
+      }
+    ]
+  }
+}

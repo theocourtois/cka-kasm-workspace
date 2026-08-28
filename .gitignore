@@ -1,0 +1,16 @@
+# Local configuration and credentials.
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.crt
+*.p12
+*.kubeconfig
+kubeconfig
+
+# Local Docker / editor noise.
+docker-compose.override.yml
+.docker/
+.DS_Store

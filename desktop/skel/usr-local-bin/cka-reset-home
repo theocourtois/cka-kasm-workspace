@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Re-apply the exam skeleton over the home directory (does not delete your work).
+set -euo pipefail
+/opt/cka/startup/apply_skel.sh "$HOME"
+echo "Exam defaults re-applied to ${HOME}. Open a new terminal to pick them up."
